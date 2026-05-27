@@ -1,0 +1,394 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Model: the mobile app reads these collections (allow read: true / signed-in as defined per path).
+    // Only the Firebase Auth account(s) below may write CMS data — admin site signs in with that email
+    // (gasshub-admin VITE_ADMIN_FIREBASE_EMAIL), so edits show in the app and random users cannot mutate content.
+    // If you change the admin Firebase user, update this list (lowercase) and redeploy rules.
+    function cmsAdminEmails() {
+      return ['pannohlartey@gmail.com'];
+    }
+
+    function canManageCms() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() in cmsAdminEmails();
+    }
+
+    // Public, app-readable content
+    match /slideshow_items/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /departments/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    // Program structure (CEO Departments + Learning Materials pickers) — was missing → permission-denied
+    match /department_levels/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /courses/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /image_control/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    // Learning materials metadata (readable by app users)
+    match /courseMaterials/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /learning_materials/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /about_page/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /about_team_members/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /dashboard_settings/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /dashboard_quick_access/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /announcements/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /internshipBoard/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /jobOpportunities/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    // Career hub tabs (useFirestoreData)
+    match /career-center/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /skillDevelopment/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /resumeBuilding/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /careerTips/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    // Optional collections used by admin notification helpers (parallel to internshipBoard / jobOpportunities)
+    match /internships/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /jobs/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    match /news/{id} {
+      allow read: if true;
+      allow write: if canManageCms();
+    }
+
+    // Module / level codes (hook reads after sign-in; tighten if you need pre-auth access)
+    match /admin_access_codes/{id} {
+      allow read: if isSignedIn();
+      allow write: if canManageCms();
+    }
+
+    match /concerns/{id} {
+      allow read: if canManageCms();
+      allow create: if true;
+      allow update, delete: if canManageCms();
+    }
+
+    // Campus (group) chat controls — app reads; CEO admin writes (canManageCms)
+    match /camChatSettings/{id} {
+      allow read: if isSignedIn();
+      allow write: if canManageCms();
+    }
+
+    // CamChat directory mirror (under each user doc) — readable by any signed-in user for the Users list
+    match /users/{uid}/mirrorRow/{rowId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && rowId == 'self'
+        && request.resource.data.uid == uid
+        && request.resource.data.keys().hasAll(['uid', 'displayName', 'updatedAt']);
+      allow delete: if isSignedIn() && request.auth.uid == uid && rowId == 'self';
+    }
+
+    // User profiles
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if canManageCms();
+    }
+
+    // Expo / FCM push tokens (one doc per device deduped by client)
+    match /users/{uid}/pushDevices/{deviceId} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Remote-readable notification preferences (server uses Admin SDK; client keeps copy in sync)
+    match /users/{uid}/notificationSettings/{docId} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // DM block list: `users/{blockerUid}/dmBlocks/{blockedUid}` — blocked user cannot create new messages in threads with blocker.
+    match /users/{uid}/dmBlocks/{blockedUid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || request.auth.uid == blockedUid);
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && blockedUid != request.auth.uid;
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // View-once receipts (opened attachment indices per viewer). Kept intentionally simple so clients can merge safely.
+    match /globalChatMessages/{messageId}/viewOnceReceipts/{viewerUid} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && request.auth.uid == viewerUid
+        && request.resource.data.opened is map
+        && request.resource.data.opened.size() <= 40;
+      allow delete: if false;
+    }
+
+    // App-wide group chat (signed-in students)
+    match /globalChatMessages/{id} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasAll(['uid', 'displayName', 'createdAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.text is string;
+      // Own messages: full delete, or CEO admin purge from CamChat tools.
+      allow delete: if isSignedIn()
+        && (resource.data.uid == request.auth.uid || canManageCms());
+      allow update: if isSignedIn() && (
+        // toggle emoji reaction
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactionsByUser'])
+        // poll vote / attachment metadata updates
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['attachments'])
+        // parent message reply counter (+1 only; client uses FieldValue.increment(1))
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount'])
+          && request.resource.data.replyCount is int
+          && request.resource.data.replyCount
+            == (resource.data.keys().hasAny(['replyCount']) && resource.data.replyCount is int
+              ? resource.data.replyCount
+              : 0) + 1
+        )
+        // parent message reshare counter (+1 only; client uses increment(1))
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reshareCount'])
+          && request.resource.data.reshareCount is int
+          && request.resource.data.reshareCount
+            == (resource.data.keys().hasAny(['reshareCount']) && resource.data.reshareCount is int
+              ? resource.data.reshareCount
+              : 0) + 1
+        )
+        // invite-to-private tap counter on the message row (+1 only)
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['inviteTapCount'])
+          && request.resource.data.inviteTapCount is int
+          && request.resource.data.inviteTapCount
+            == (resource.data.keys().hasAny(['inviteTapCount']) && resource.data.inviteTapCount is int
+              ? resource.data.inviteTapCount
+              : 0) + 1
+        )
+        // owner text edit
+        || (
+          resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+        )
+      );
+    }
+
+    // threadId format: sorted pair "uidA_uidB" (Firebase Auth UIDs do not contain "_")
+    function isDmThreadParticipant(threadId) {
+      return threadId is string
+        && threadId.split('_').size() == 2
+        && (
+          threadId.split('_')[0] == request.auth.uid
+          || threadId.split('_')[1] == request.auth.uid
+        );
+    }
+
+    function dmThreadPeerUid(threadId, me) {
+      return threadId.split('_')[0] == me
+        ? threadId.split('_')[1]
+        : threadId.split('_')[0];
+    }
+
+    function isDmSenderBlockedByRecipient(threadId, senderUid) {
+      let recipientUid = dmThreadPeerUid(threadId, senderUid);
+      return exists(/databases/$(database)/documents/users/$(recipientUid)/dmBlocks/$(senderUid));
+    }
+
+    // Per-user roster: owner manages their list; signed-in user may also write the doc whose id is their uid on someone else's list (mirror — addPeer + usePrivateDm).
+    match /privateDMRoster/{ownerUid}/peers/{peerUid} {
+      allow read: if isSignedIn() && request.auth.uid == ownerUid;
+      allow create, update: if isSignedIn()
+        && (request.auth.uid == ownerUid || request.auth.uid == peerUid)
+        && request.resource.data.peerUid == peerUid
+        && request.resource.data.keys().hasAll(['peerUid', 'displayName', 'updatedAt']);
+      allow delete: if isSignedIn() && request.auth.uid == ownerUid;
+    }
+
+    // 1:1 private messages between two signed-in users
+    match /privateDMMessages/{id} {
+      allow read: if isSignedIn() && isDmThreadParticipant(resource.data.threadId);
+
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll(['threadId', 'uid', 'displayName', 'text', 'attachments', 'reactionsByUser', 'createdAt'])
+        && request.resource.data.threadId is string
+        && isDmThreadParticipant(request.resource.data.threadId)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.displayName is string
+        && request.resource.data.text is string
+        && !isDmSenderBlockedByRecipient(request.resource.data.threadId, request.auth.uid);
+
+      allow delete: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && isDmThreadParticipant(resource.data.threadId);
+
+      allow update: if isSignedIn()
+        && isDmThreadParticipant(resource.data.threadId)
+        && (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactionsByUser'])
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['attachments'])
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount'])
+            && request.resource.data.replyCount is int
+            && request.resource.data.replyCount
+              == (resource.data.keys().hasAny(['replyCount']) && resource.data.replyCount is int
+                ? resource.data.replyCount
+                : 0) + 1
+          )
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reshareCount'])
+            && request.resource.data.reshareCount is int
+            && request.resource.data.reshareCount
+              == (resource.data.keys().hasAny(['reshareCount']) && resource.data.reshareCount is int
+                ? resource.data.reshareCount
+                : 0) + 1
+          )
+          || (
+            resource.data.uid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+          )
+        );
+    }
+
+    match /privateDMMessages/{messageId}/viewOnceReceipts/{viewerUid} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && request.auth.uid == viewerUid
+        && request.resource.data.opened is map
+        && request.resource.data.opened.size() <= 40;
+      allow delete: if false;
+    }
+
+    // Typing presence (useChatTyping / useDmThreadsTypingPresence) — was missing and hit default deny
+    match /campusChatTyping/{uid} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /privateDmTyping/{threadId} {
+      allow read: if isSignedIn() && isDmThreadParticipant(threadId);
+      allow create, update, delete: if isSignedIn() && isDmThreadParticipant(threadId);
+    }
+
+    // CamChat hub — public directory (signed-in read), owner-only create; owner or stats-only merge updates
+    match /camChatPublicProfiles/{uid} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid;
+      allow update: if isSignedIn() && (
+        (
+          request.auth.uid == uid
+          && request.resource.data.uid == uid
+        )
+        || (
+          resource.data.keys().hasAny(['uid'])
+          && resource.data.uid == uid
+          && request.resource.data.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stats', 'updatedAt'])
+        )
+      );
+      allow delete: if false;
+    }
+
+    // Scheduled campus / DM posts (author-only)
+    match /camChatScheduledPosts/{id} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.scheduledAt is timestamp
+        && request.resource.data.text is string
+        && request.resource.data.attachments is list
+        && request.resource.data.sendToGroup is bool
+        && request.resource.data.dmPeerUids is list
+        && request.resource.data.createdAt is timestamp;
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // CEO-managed CamChat About (mission, founder, …)
+    match /camChatAbout/{docId} {
+      allow read: if isSignedIn();
+      allow write: if canManageCms();
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

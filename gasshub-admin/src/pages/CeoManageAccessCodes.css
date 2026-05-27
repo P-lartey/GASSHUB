@@ -1,0 +1,84 @@
+.access-codes-page .upload-container {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.access-codes-page .upload-form {
+  gap: 18px;
+}
+
+.access-codes-page .form-section h3 {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.access-codes-page .form-group label {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.access-codes-page .form-group input,
+.access-codes-page .form-group select {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.access-codes-page .form-group input:focus,
+.access-codes-page .form-group select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.access-codes-page--light .upload-container {
+  background: #ffffff;
+}
+
+.access-codes-page--light .form-section h3,
+.access-codes-page--light .form-group label {
+  color: #0f172a;
+}
+
+.access-codes-page--light .form-group input,
+.access-codes-page--light .form-group select {
+  background: #ffffff;
+  color: #111827;
+}
+
+.access-codes-page--light .form-group select option {
+  background: #ffffff;
+  color: #111827;
+}
+
+.access-codes-page--dark .upload-container {
+  background: rgba(2, 6, 23, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.access-codes-page--dark .form-section h3,
+.access-codes-page--dark .form-group label {
+  color: #f8fafc;
+}
+
+.access-codes-page--dark .form-group input,
+.access-codes-page--dark .form-group select {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.access-codes-page--dark .form-group select option {
+  background: #020617;
+  color: #f8fafc;
+}
+
+.access-codes-page .success-message,
+.access-codes-page .error-message {
+  margin-bottom: 14px;
+}
+

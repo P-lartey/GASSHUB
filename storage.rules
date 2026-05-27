@@ -1,0 +1,91 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // Must match Firestore `cmsAdminEmails()` (lowercase). Storage rules cannot call that function.
+    function cmsAdminEmailsStorage() {
+      return ['pannohlartey@gmail.com'];
+    }
+
+    function isCmsAdminEmail() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() in cmsAdminEmailsStorage();
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isVideo() {
+      return request.resource.contentType.matches('video/.*');
+    }
+
+    // Limit sizes (bytes)
+    function withinLimit(maxBytes) {
+      return request.resource.size < maxBytes;
+    }
+
+    // CEO MANAGE storage
+    match /ceoManage/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() || isCmsAdminEmail();
+    }
+
+    // Learning materials storage
+    match /courseMaterials/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Feed card header images (internships, jobs, announcements)
+    match /feedHeaders/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Group chat + scheduled post uploads (images, video, audio, files) — own uid folder only.
+    // Size cap must match CHAT_MEDIA_MAX_BYTES in GassHub/src/hooks/useGlobalChat.js (user-facing errors use that constant).
+    // create + update: some clients use resumable / multi-part uploads (update after create).
+    match /chatMedia/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.auth.uid == userId
+        && withinLimit(52 * 1024 * 1024);
+      allow delete: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+    }
+
+    // Profile photos (PersonalInfo + CamChat avatar — same path)
+    match /profilePhotos/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isSignedIn()
+        && request.auth.uid == userId
+        && isImage()
+        && withinLimit(18 * 1024 * 1024);
+    }
+
+    // CamChat profile banners
+    match /camChatBanners/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn()
+        && request.auth.uid == userId
+        && isImage()
+        && withinLimit(24 * 1024 * 1024);
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

@@ -1,0 +1,61 @@
+.ceo-manage-page .admin-subpage__subtitle {
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+.ceo-manage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.ceo-manage-card {
+  text-align: left;
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.ceo-manage-page--dark .ceo-manage-card {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+.ceo-manage-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.15);
+}
+
+.ceo-manage-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ceo-manage-card__desc {
+  margin: 10px 0 16px;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+.ceo-manage-card__cta {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.ceo-manage-page--dark .ceo-manage-card__cta {
+  color: #60a5fa;
+}
+
+@media (max-width: 1000px) {
+  .ceo-manage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

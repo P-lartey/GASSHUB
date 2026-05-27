@@ -1,0 +1,96 @@
+.ceo-about-page .ceo-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .ceo-about-page .ceo-about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ceo-about-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.ceo-about-card__title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.ceo-about-form label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ceo-about-form input,
+.ceo-about-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.ceo-about-form textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.ceo-about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.ceo-about-values {
+  display: grid;
+  gap: 12px;
+}
+
+.ceo-about-value-block {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(2, 6, 23, 0.35);
+}
+
+.ceo-about-value-block h4 {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  opacity: 0.85;
+}
+
+.ceo-team-table img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ceo-team-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .ceo-team-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .ceo-about-stats {
+    grid-template-columns: 1fr;
+  }
+}

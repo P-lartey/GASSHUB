@@ -1,0 +1,31 @@
+.ceo-img-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.55fr;
+  gap: 16px;
+}
+
+.ceo-img-card {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+}
+
+.ceo-img-page--dark .ceo-img-card {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+.ceo-img-card__title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+@media (max-width: 1100px) {
+  .ceo-img-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

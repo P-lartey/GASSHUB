@@ -1,0 +1,421 @@
+.camchat-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.camchat-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.camchat-hub-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px 16px 16px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font: inherit;
+}
+
+.camchat-hub-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+}
+
+.camchat-page--dark .camchat-hub-card {
+  background: #101418;
+  border-color: #2f3336;
+}
+
+.camchat-page--dark .camchat-hub-card:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.12);
+}
+
+.camchat-hub-card__kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.camchat-page--dark .camchat-hub-card__kicker {
+  color: #94a3b8;
+}
+
+.camchat-hub-card__title {
+  display: block;
+  font-size: 18px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.camchat-page--dark .camchat-hub-card__title {
+  color: #f7f9f9;
+}
+
+.camchat-hub-card__desc {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #536471;
+  margin-bottom: 12px;
+}
+
+.camchat-page--dark .camchat-hub-card__desc {
+  color: #8b98a5;
+}
+
+.camchat-hub-card__cta {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #2563eb;
+}
+
+.camchat-page--dark .camchat-hub-card__cta {
+  color: #93c5fd;
+}
+
+.camchat-page--dark .camchat-textarea {
+  background: #16181c;
+  color: #e7e9ea;
+  border-color: #38444d;
+}
+
+.camchat-alert {
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.camchat-alert--warn {
+  background: rgba(234, 179, 8, 0.15);
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  color: #78350f;
+}
+
+.camchat-page--dark .camchat-alert--warn {
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.camchat-alert--error {
+  background: rgba(244, 33, 46, 0.1);
+  border: 1px solid rgba(244, 33, 46, 0.35);
+  color: #b42318;
+}
+
+.camchat-page--dark .camchat-alert--error {
+  color: #fca5a5;
+}
+
+.camchat-alert--ok {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  color: #166534;
+}
+
+.camchat-hintList {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.camchat-page--dark .camchat-alert--ok {
+  color: #86efac;
+}
+
+.camchat-signed {
+  font-size: 13px;
+  margin-bottom: 16px;
+  opacity: 0.9;
+}
+
+.camchat-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 18px;
+  background: #fff;
+}
+
+.camchat-page--dark .camchat-card {
+  background: #101418;
+  border-color: #2f3336;
+}
+
+.camchat-card__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.camchat-card__desc {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #536471;
+}
+
+.camchat-page--dark .camchat-card__desc {
+  color: #8b98a5;
+}
+
+.camchat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.camchat-status {
+  font-size: 14px;
+}
+
+.camchat-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.camchat-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.camchat-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.camchat-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.camchat-btn--primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.camchat-btn--secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.camchat-page--dark .camchat-btn--secondary {
+  background: #2f3336;
+  color: #f7f9f9;
+}
+
+.camchat-btn--danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.camchat-btn--dangerOutline {
+  background: transparent;
+  color: #dc2626;
+  border: 2px solid #dc2626;
+}
+
+.camchat-page--dark .camchat-btn--dangerOutline {
+  color: #f87171;
+  border-color: #f87171;
+}
+
+.camchat-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 10px;
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+.camchat-page--dark .camchat-label {
+  color: #94a3b8;
+}
+
+.camchat-input {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin-bottom: 4px;
+  font-family: inherit;
+}
+
+.camchat-page--dark .camchat-input {
+  background: #16181c;
+  color: #e7e9ea;
+  border-color: #38444d;
+}
+
+.camchat-subheading {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.camchat-founderRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.camchat-founderPhoto {
+  flex: 0 0 auto;
+}
+
+.camchat-founderPhotoImg {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.camchat-founderPhotoPlaceholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.camchat-page--dark .camchat-founderPhotoPlaceholder {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.camchat-founderFields {
+  flex: 1;
+  min-width: 200px;
+}
+
+.camchat-hiddenFile {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.camchat-btn--small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.camchat-btn--ghost {
+  background: transparent;
+  color: #2563eb;
+  border: 1px solid #cbd5e1;
+}
+
+.camchat-page--dark .camchat-btn--ghost {
+  color: #93c5fd;
+  border-color: #475569;
+}
+
+.camchat-teamCard {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 12px 14px;
+  margin-bottom: 12px;
+  background: #fafafa;
+}
+
+.camchat-page--dark .camchat-teamCard {
+  border-color: #2f3336;
+  background: #0d1117;
+}
+
+.camchat-teamCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.camchat-teamCardTitle {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.camchat-teamCardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.camchat-teamPhotoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.camchat-teamThumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.camchat-teamThumb--empty {
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.camchat-page--dark .camchat-teamThumb--empty {
+  background: #1e293b;
+}
+
+.camchat-aboutSaveRow {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}

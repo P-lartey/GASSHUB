@@ -1,0 +1,56 @@
+# Dependencies
+**/node_modules/
+
+# Expo / React Native
+**/.expo/
+**/dist/
+**/web-build/
+**/.metro-health-check*
+
+# Secrets — never commit
+**/.env
+**/.env.local
+**/.env.*.local
+!**/.env.example
+**/serviceAccount*.json
+**/*-service-account*.json
+**/firebase-adminsdk*.json
+
+# Firebase client config (download from Firebase Console per machine)
+GassHub/google-services.json
+GassHub/GoogleService-Info.plist
+!GassHub/google-services.json.example
+!GassHub/GoogleService-Info.plist.example
+
+# Native build artifacts (regenerate with `npx expo prebuild`)
+GassHub/ios/
+GassHub/android/app/build/
+GassHub/android/.gradle/
+GassHub/android/local.properties
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.qoder/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Duplicate / local-only iOS bundle (use GassHub/ + IOS_BUILD.md instead)
+GassHub-iOS-Complete/
+
+# Agent / troubleshooting notes (not needed to run the app)
+GassHub/src/firebase-setup.md
+GassHub/src/firebase-setup-instructions.md
+GassHub/src/FIREBASE_DATA_STRUCTURE_GUIDE.md
+
+# Signing keys
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem

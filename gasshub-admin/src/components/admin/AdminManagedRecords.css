@@ -1,0 +1,206 @@
+.admin-managed {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--admin-border, #e8ecef);
+}
+
+.admin-managed__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  color: var(--admin-text, #0f172a);
+  letter-spacing: -0.02em;
+}
+
+.admin-managed__hint {
+  font-size: 0.85rem;
+  color: var(--admin-text-muted, #64748b);
+  margin: 0 0 1rem;
+}
+
+.admin-managed__banner {
+  font-size: 0.875rem;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.admin-managed__empty {
+  font-size: 0.9rem;
+  color: var(--admin-text-muted, #64748b);
+  padding: 1rem 0;
+}
+
+.admin-managed__scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--admin-border, #e8ecef);
+  border-radius: 0.65rem;
+  background: var(--admin-sidebar-bg, #fff);
+}
+
+.admin-managed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.admin-managed-table th,
+.admin-managed-table td {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--admin-border, #e8ecef);
+  vertical-align: top;
+}
+
+.admin-managed-table th {
+  font-weight: 600;
+  color: var(--admin-text-muted, #64748b);
+  white-space: nowrap;
+  background: var(--admin-bg, #f5f7f9);
+}
+
+.admin-managed-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-managed-table__cell-title {
+  font-weight: 600;
+  color: var(--admin-text, #0f172a);
+  max-width: 220px;
+}
+
+.admin-managed-table__cell-muted {
+  color: var(--admin-text-muted, #64748b);
+  max-width: 200px;
+  word-break: break-word;
+}
+
+.admin-managed-table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.admin-managed-btn {
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--admin-border, #e8ecef);
+  background: transparent;
+  color: var(--admin-text, #0f172a);
+  font-family: inherit;
+}
+
+.admin-managed-btn:hover {
+  border-color: var(--admin-accent, #16a34a);
+  color: var(--admin-accent, #16a34a);
+}
+
+.admin-managed-btn--danger:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.admin-managed-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.admin-managed-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--admin-sidebar-bg, #fff);
+  color: var(--admin-text, #0f172a);
+  border: 1px solid var(--admin-border, #e8ecef);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+}
+
+.admin-managed-modal h3 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.admin-managed-modal .form-group {
+  margin-bottom: 0.85rem;
+}
+
+.admin-managed-modal label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.admin-managed-modal input,
+.admin-managed-modal select,
+.admin-managed-modal textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--admin-border, #e8ecef);
+  background: var(--admin-bg, #f5f7f9);
+  color: var(--admin-text, #0f172a);
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.admin-managed-modal textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.admin-managed-modal__err {
+  font-size: 0.8125rem;
+  color: #dc2626;
+  margin-bottom: 0.75rem;
+}
+
+.admin-managed-modal__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.admin-managed-modal__actions button {
+  flex: 1;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.45rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.admin-managed-modal__actions .btn-cancel {
+  background: transparent;
+  border: 1px solid var(--admin-border, #e8ecef);
+  color: var(--admin-text, #0f172a);
+}
+
+.admin-managed-modal__actions .btn-save {
+  background: var(--admin-accent, #16a34a);
+  color: #fff;
+}
+
+.admin-managed-modal__actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

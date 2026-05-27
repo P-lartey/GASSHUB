@@ -1,0 +1,575 @@
+.learning-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, rgba(245, 247, 250, 0.9) 0%, rgba(195, 207, 226, 0.9) 100%),
+              url('/assets/images/databack.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 480px) {
+  .learning-page {
+    padding: 12px;
+  }
+  
+  .page-header {
+    flex-direction: column;
+    gap: 15px;
+    margin: 10px auto 20px;
+  }
+  
+  .back-button {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .page-header h1 {
+    font-size: 24px;
+  }
+  
+  .upload-container {
+    padding: 15px;
+    margin: 10px auto;
+  }
+  
+  .form-section h3 {
+    font-size: 18px;
+  }
+  
+  .upload-form input,
+  .upload-form textarea,
+  .upload-form select {
+    font-size: 16px; /* Prevent iOS zoom */
+  }
+  
+  .btn-submit {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 767px) {
+  .learning-page {
+    padding: 16px;
+  }
+  
+  .page-header h1 {
+    font-size: 28px;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .learning-page {
+    padding: 20px;
+  }
+  
+  .upload-container {
+    max-width: 85%;
+  }
+}
+
+.learning-page.dark-mode {
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(45, 45, 45, 0.95) 100%),
+              url('/assets/images/databack.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.learning-page.light-mode {
+  background: linear-gradient(135deg, rgba(245, 247, 250, 0.9) 0%, rgba(195, 207, 226, 0.9) 100%),
+              url('/assets/images/databack.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.page-header {
+  max-width: 1200px;
+  margin: 20px auto 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+
+.page-header.dark-mode {
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.page-header.light-mode {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.back-button {
+  background: white;
+  border: 2px solid #e0e0e0;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.page-header.dark-mode .back-button {
+  background: linear-gradient(135deg, #000000 0%, #333333 100%);
+  border-color: #444;
+  color: white;
+}
+
+.page-header.light-mode .back-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+  color: white;
+}
+
+.back-button:hover {
+  background: #f5f5f5;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.page-header.dark-mode h1 {
+  color: #fff;
+}
+
+.page-header.light-mode h1 {
+  color: #333;
+}
+
+.upload-container {
+  max-width: 700px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 15px;
+  padding: 20px 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.learning-page.dark-mode .upload-container {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.learning-page.light-mode .upload-container {
+  background: white;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 10px;
+  border-left: 4px solid #28a745;
+  margin-bottom: 20px;
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e0e0e0;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.learning-page.dark-mode .form-section h3 {
+  color: #fff;
+  border-bottom-color: #444;
+}
+
+.learning-page.light-mode .form-section h3 {
+  color: #333;
+  border-bottom-color: #e0e0e0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.learning-page.dark-mode .form-group label,
+.update-page.dark-mode .form-group label {
+  color: #fff !important;
+}
+
+.learning-page.light-mode .form-group label,
+.update-page.light-mode .form-group label {
+  color: #333 !important;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  background: white;
+  color: #333;
+}
+
+.learning-page.dark-mode .form-group input,
+.learning-page.dark-mode .form-group textarea,
+.update-page.dark-mode .form-group input,
+.update-page.dark-mode .form-group textarea {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: #444 !important;
+  color: #fff !important;
+}
+
+/* Fix for select dropdown in dark mode */
+.learning-page.dark-mode .form-group select,
+.update-page.dark-mode .form-group select {
+  background-color: #1a1a1a !important;
+  background: #1a1a1a !important;
+  border-color: #444 !important;
+  color: #fff !important;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+/* Style dropdown options for dark mode - ensure visibility */
+.learning-page.dark-mode .form-group select option,
+.update-page.dark-mode .form-group select option {
+  background-color: #0d0d0d !important;
+  background: #0d0d0d !important;
+  color: #ffffff !important;
+  padding: 12px;
+}
+
+/* Additional fix for select element itself in dark mode */
+.learning-page.dark-mode select,
+.update-page.dark-mode select {
+  background-color: #1a1a1a !important;
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+/* Force dark theme on dropdown menu popup */
+.learning-page.dark-mode select:focus,
+.update-page.dark-mode select:focus {
+  background-color: #1a1a1a !important;
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+.learning-page.light-mode .form-group select option,
+.update-page.light-mode .form-group select option {
+  background-color: #ffffff !important;
+  color: #333333 !important;
+}
+
+.learning-page.light-mode .form-group input,
+.learning-page.light-mode .form-group select,
+.learning-page.light-mode .form-group textarea,
+.update-page.light-mode .form-group input,
+.update-page.light-mode .form-group select,
+.update-page.light-mode .form-group textarea {
+  background: white !important;
+  border-color: #e0e0e0 !important;
+  color: #333 !important;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.learning-page.dark-mode .form-group input:focus,
+.learning-page.dark-mode .form-group select:focus,
+.learning-page.dark-mode .form-group textarea:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.file-upload-wrapper {
+  position: relative;
+}
+
+.file-upload-wrapper input[type="file"] {
+  display: none;
+}
+
+.file-upload-label {
+  display: block;
+  padding: 30px;
+  border: 2px dashed #667eea;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #f8f9ff;
+  font-size: 16px;
+  color: #667eea;
+}
+
+.learning-page.dark-mode .file-upload-label {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #fff;
+  color: #fff;
+}
+
+.learning-page.light-mode .file-upload-label {
+  background: #f8f9ff;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.file-upload-label:hover {
+  background: #eef1ff;
+  border-color: #764ba2;
+}
+
+.learning-page.dark-mode .file-upload-label:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ccc;
+}
+
+.learning-page.light-mode .file-upload-label:hover {
+  background: #eef1ff;
+  border-color: #764ba2;
+}
+
+.file-info {
+  margin-top: 10px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.learning-page.dark-mode .file-info {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+}
+
+.learning-page.light-mode .file-info {
+  background: #f8f9fa;
+  color: #666;
+}
+
+.progress-container {
+  margin-top: 20px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  transition: background 0.3s ease;
+}
+
+.learning-page.dark-mode .progress-bar {
+  background: #444;
+}
+
+.learning-page.light-mode .progress-bar {
+  background: #e0e0e0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+}
+
+.progress-container p {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.learning-page.dark-mode .progress-container p {
+  color: #ccc;
+}
+
+.learning-page.light-mode .progress-container p {
+  color: #666;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 10px;
+  border-left: 4px solid #dc3545;
+  transition: all 0.3s ease;
+}
+
+.learning-page.dark-mode .error-message {
+  background: rgba(220, 53, 69, 0.2);
+  color: #ff6b6b;
+  border-left-color: #ff6b6b;
+}
+
+.learning-page.light-mode .error-message {
+  background: #f8d7da;
+  color: #721c24;
+  border-left-color: #dc3545;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.btn-secondary,
+.btn-primary {
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.learning-page.dark-mode .btn-secondary {
+  background: #333;
+  color: #fff;
+}
+
+.learning-page.light-mode .btn-secondary {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.learning-page.dark-mode .btn-secondary:hover {
+  background: #444;
+}
+
+.learning-page.light-mode .btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #000000 0%, #333333 100%);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.learning-page.dark-mode .btn-primary {
+  background: linear-gradient(135deg, #000000 0%, #333333 100%);
+}
+
+.learning-page.light-mode .btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+.learning-page.dark-mode .btn-primary:hover:not(:disabled) {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.learning-page.light-mode .btn-primary:hover:not(:disabled) {
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-container {
+    padding: 25px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+}

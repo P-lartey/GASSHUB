@@ -1,0 +1,229 @@
+.dashboard-page {
+  --dash-text: #0f172a;
+  --dash-muted: #64748b;
+  --dash-border: #e8ecef;
+  --dash-accent: #16a34a;
+  --dash-accent-soft: rgba(22, 163, 74, 0.12);
+  --dash-modal-bg: #ffffff;
+}
+
+.dashboard-page--dark {
+  --dash-text: #f1f5f9;
+  --dash-muted: #94a3b8;
+  --dash-border: #2a3140;
+  --dash-accent: #22c55e;
+  --dash-accent-soft: rgba(34, 197, 94, 0.15);
+  --dash-modal-bg: #14181f;
+}
+
+.dashboard-page__intro {
+  margin-bottom: 1.75rem;
+}
+
+.dashboard-page__heading {
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--dash-text);
+  margin: 0 0 0.35rem;
+}
+
+.dashboard-page__sub {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--dash-muted);
+  margin: 0;
+  max-width: 42rem;
+}
+
+.dashboard-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (min-width: 1100px) {
+  .dashboard-page__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1400px) {
+  .dashboard-page__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.dashboard-page__footer {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--dash-border);
+}
+
+.dashboard-page__footer p {
+  font-size: 0.8125rem;
+  color: var(--dash-muted);
+  margin: 0;
+}
+
+/* Modal */
+.dashboard-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+  animation: dash-fade-in 0.2s ease;
+}
+
+@keyframes dash-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dashboard-modal {
+  background: var(--dash-modal-bg);
+  border: 1px solid var(--dash-border);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+  animation: dash-slide-up 0.25s ease;
+}
+
+.dashboard-page--dark .dashboard-modal {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes dash-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-modal__header {
+  text-align: center;
+  margin-bottom: 1.35rem;
+}
+
+.dashboard-modal__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  background: var(--dash-accent-soft);
+  color: var(--dash-accent);
+  margin-bottom: 0.75rem;
+}
+
+.dashboard-modal__icon-wrap svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.dashboard-modal__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--dash-text);
+  margin: 0;
+}
+
+.dashboard-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dashboard-modal__form label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--dash-text);
+}
+
+.dashboard-modal__form input,
+.dashboard-modal__form select {
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--dash-border);
+  background: var(--admin-bg, #f5f7f9);
+  color: var(--dash-text);
+  font-size: 0.9375rem;
+  font-family: inherit;
+}
+
+.dashboard-page--dark .dashboard-modal__form input,
+.dashboard-page--dark .dashboard-modal__form select {
+  background: #0c0f14;
+}
+
+.dashboard-modal__form input:focus,
+.dashboard-modal__form select:focus {
+  outline: none;
+  border-color: var(--dash-accent);
+  box-shadow: 0 0 0 3px var(--dash-accent-soft);
+}
+
+.dashboard-modal__error {
+  font-size: 0.8125rem;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.375rem;
+  border-left: 3px solid #dc2626;
+}
+
+.dashboard-modal__actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.dashboard-modal__btn {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.dashboard-modal__btn--secondary {
+  background: transparent;
+  border: 1px solid var(--dash-border);
+  color: var(--dash-text);
+}
+
+.dashboard-modal__btn--secondary:hover {
+  background: var(--dash-accent-soft);
+}
+
+.dashboard-modal__btn--primary {
+  background: var(--dash-accent);
+  color: #fff;
+}
+
+.dashboard-modal__btn--primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+}
